@@ -21,6 +21,6 @@ It uses a configuration file to tell the assembler where everything is. It has a
 None of the software listed in the student manual was mentioned in the article. The suggested tool was [QUAST](http://quast.sourceforge.net/docs/manual.html), which assesses the quality without the need for a reference genome, and accepts multiple assemblies.
 
 ## Structural annotation
-Maker2
+Maker2 ([Citation](http://www.yandell-lab.org/publications/pdf/maker2.pdf), [Manual]())
 
 
