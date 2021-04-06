@@ -13,4 +13,13 @@ The output directory here is in documents, namely /home/milenatr/private/genome_
 
 This means, the final command will then be:
 
-`fastqc -o /home/milenatr/private/genome_analysis_2021/documents/fastQC_first -f fastq -t 19 /home/milenatr/private/genome_analysis_data/rna_s1_trim/trimmed/*.fastq.gz`
+```
+fastqc -o /home/milenatr/private/genome_analysis_2021/documents/fastQC_first -f fastq -t 19 /home/milenatr/private/genome_analysis_data/rna_s1_trim/trimmed/*.fastq.gz
+```
+
+The FastQC files were summarized with MultiQC, which takes no arguments except a directory that contains the fastQC results. The command was:
+
+```
+module load MultiQC/1.9
+multiqc /home/milenatr/private/genome_analysis_2021/documents/fastQC_first
+```
