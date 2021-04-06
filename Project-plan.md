@@ -10,23 +10,22 @@ This is done by mapping RNA reads to a self-assembled genome. The RNA reads are 
 The analysis will be carried out in the /home/milenatr directory, using a reference to the dataset (ln -s). First the quality of the data is assessed by running FastQC.
 
 ## Trimming the reads
-The reads are trimmed using trimmomatic. The data for this project was already trimmed, and depending on the fastQC results, only a few samples need to be re-trimmed
+The reads are trimmed using trimmomatic. The data for this project was already trimmed, and depending on the fastQC results, only a few samples need to be re-trimmed. FastQC is run again after the trimming
 
 ## Assembly
 The paper used SOAPdenovo as an assembler, [Manual here](https://www.animalgenome.org/bioinfo/resources/manuals/SOAP.html). It is specifically designed to assemble Illumina GA short reads. The data is usually organized in multiple read sequence files generated from multiple libraries.
 
-It uses a configuration file to tell the assembler where everything is. It has a section for global information and multiple library sections. Library information and the information of sequencing data generated from the library should be organized in the corresponding library section. Each library section starts with a tag [LIB]. Also, see the example config file in the manual. The kmer size used in the paper was 49
-
-### Binning
-If there are multiple species (like in a metagenome) the contigs need to be classified into different organisms. The suggested software was Metabat. This is not the case in this project.
-
-The binning can be evaluated by applying some basic statistical tests to each bin, such as size, GC content and others, to verify that each bin represents only one species
+It uses a configuration file to tell the assembler where everything is. It has a section for global information and multiple library sections. Library information and the information of sequencing data generated from the library should be organized in the corresponding library section. Each library section starts with a tag [LIB]. Also, see the example config file in the manual. The kmer size used in the paper was 49.
 
 ### Assembly evaluation
 None of the software listed in the student manual was mentioned in the article. The suggested tool from the student manual was [QUAST](http://quast.sourceforge.net/docs/manual.html), which assesses the quality without the need for a reference genome, and accepts multiple assemblies.
 
+
+## Mapping
+The paper used TopHat, but I was told before that it's old and shouldn't be used anymore. I have used HiSat before and it worked well. The student manual suggests BWA and STAR, but BWA can not handle an exon-intron structure, so only STAR remains.
+
 ## Structural annotation
-Automated structural annotation usually makes mistakes and requires manual correction. 
+The automated structural annotation usually makes mistakes and requires manual correction. 
 Maker2 ([Citation](http://www.yandell-lab.org/publications/pdf/maker2.pdf), the article from publication, could not find a manual) was used for the annotation in the paper. 
 
 The student manual lists two viable options (the third is only for prokaryotic genomes). The first is BRAKER (or BRAKER2?, [tutorial](https://bioinformaticsworkbook.org/dataAnalysis/GenomeAnnotation/Intro_to_Braker2.html#gsc.tab=0), [Citation](https://academic.oup.com/nargab/article/3/1/lqaa108/6066535)), which combines GeneMark-ET and AUGUSTUS and uses genomic RNASeq data to automatically generate full gene structure annotations in novel genomes. It is used on UPPMAX, the student manual lists several adjustments that need to be made before it works.
@@ -36,12 +35,6 @@ The second option is [EggNOGmapper](http://eggnog-mapper.embl.de/), which works 
 ## Homology search
 Compare sequences at the gene level to homologous sequences by alignment with [blastn](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=tblastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome). It can be used to compare the assembled genome against a database. The article used relaxed blast settings (75% coverage, 80% identity, e-value cutoff at 5*10^-9). _I don't really understand what I am supposed to do with this, do I use the output?_
 After the alignment, [Exonerate](https://www.ebi.ac.uk/about/vertebrate-genomics/software/exonerate-manual) was used to identify introns and exons.
-
-## Phylogenetic placement
-I assume this is not needed here since the samples are from a single species in a lab and not metagenomes. Or do I need a tree to compare mouse and bat?
-
-## Mapping
-The paper used TopHat, but I was told that's old and shouldn't be used anymore, I used HiSat2 instead (see research training notes).
 
 The student manual suggests BWA or STAR. BWA is good for low-divergent reads and will be extensively used in the labs but it does not handle exon-intron structure, STAR also includes splice junctions.
 
