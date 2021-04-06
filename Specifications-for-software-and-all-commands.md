@@ -11,7 +11,7 @@ The reads are already trimmed but potentially not in an adequate way, so a FastQ
  
 The output directory here is in documents, namely /home/milenatr/private/genome_analysis_2021/documents/fastQC_first (because it is the first FastQC performed before the trimming), it is specified using `-o`. FastQC is also capable of multithreading using the `-t` argument, so on core, a maximum of 19 threads can be used. The format is set to fastq using the `-f` option, but the files don't need to be unzipped.
 
-This means, the final command will then be:
+This means the final command will then be:
 
 ```
 fastqc -o /home/milenatr/private/genome_analysis_2021/documents/fastQC_first -f fastq -t 19 /home/milenatr/private/genome_analysis_data/rna_s1_trim/trimmed/*.fastq.gz
@@ -23,3 +23,5 @@ The FastQC files were summarized with MultiQC, which takes no arguments except a
 module load MultiQC/1.9
 multiqc /home/milenatr/private/genome_analysis_2021/documents/fastQC_first
 ```
+
+# Trimmomatic
