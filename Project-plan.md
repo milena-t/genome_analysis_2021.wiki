@@ -12,7 +12,7 @@ The analysis will be carried out in the /home/milenatr directory, using a refere
 ## Trimming the reads
 The reads are trimmed using trimmomatic. The data for this project was already trimmed, and depending on the fastQC results, only a few samples need to be re-trimmed. FastQC is run again after the trimming. [quick start guide](http://www.usadellab.org/cms/?page=trimmomatic), [manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf).
 
-Trimmomatic can be used in paried-end mode, where the forward and reverse paired reads are used as input, and returns forward/reverse paired and forward/reverse unpaired files (4 in total). 
+Trimmomatic can be used in paried-end mode, where the forward and reverse paired reads are used as input, and returns forward/reverse paired and forward/reverse unpaired files (4 in total). The output should directly be piped and zipped to save space.
 
 ## Assembly
 The paper used SOAPdenovo as an assembler, [Manual here](https://www.animalgenome.org/bioinfo/resources/manuals/SOAP.html). It is specifically designed to assemble Illumina GA short reads. The data is usually organized in multiple read sequence files generated from multiple libraries.
