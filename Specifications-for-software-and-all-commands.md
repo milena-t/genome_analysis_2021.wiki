@@ -25,3 +25,12 @@ multiqc /home/milenatr/private/genome_analysis_2021/documents/fastQC_first
 ```
 
 # Trimmomatic
+Trimmomatic is also capable of multithreading, 2 threads are used here. No phred option is specified because trimmomatic can do it automatically since version 0.32 (here 0.36 was used). The parameters detailing the alignment were reused from a previous analysis with Illumina reads that were 150bp long, only adapted for the 100 bp long reads in this project. This results in:
+* 2 seed mismatches
+* 20 palindrome clip threshold
+* 7 simple clip threshold
+* 2 minimum adapter length
+* `true` keep both reads
+LEADING and TRAILING are used to remove low-quality bases from the beginning and end (specifying the min quality required to keep it, here 20 for both), SLIDINGWINDOW performers a sliding window analysis (window length 5, min average quality 20), and MINLEN deletes reads entirely when they are below a minimum specified length (here 20)
+
+Another fastQC analysis was performed after this with the same script as before, just a new input and output directory
