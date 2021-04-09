@@ -33,4 +33,4 @@ Trimmomatic is also capable of multithreading, 2 threads are used here. No phred
 * `true` keep both reads
 LEADING and TRAILING are used to remove low-quality bases from the beginning and end (specifying the min quality required to keep it, here 20 for both), SLIDINGWINDOW performers a sliding window analysis (window length 5, min average quality 20), and MINLEN deletes reads entirely when they are below a minimum specified length (here 20)
 
-Another fastQC analysis was performed after this with the same script as before, just a new input and output directory
+Another fastQC analysis was performed after this with the same script as before, just a new input and output directory. It seemed the trimming worked, the adapter content is now almost nonexistent. The next step is the assembly
