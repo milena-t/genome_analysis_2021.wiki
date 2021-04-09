@@ -30,13 +30,12 @@ The paper used TopHat, but I was told before that it's old and shouldn't be used
 The automated structural annotation usually makes mistakes and requires manual correction. 
 Maker2 ([Citation](http://www.yandell-lab.org/publications/pdf/maker2.pdf), the article from publication, could not find a manual) was used for the annotation in the paper. 
 
-The student manual lists two viable options (the third is only for prokaryotic genomes). The first is BRAKER (or BRAKER2?, [tutorial](https://bioinformaticsworkbook.org/dataAnalysis/GenomeAnnotation/Intro_to_Braker2.html#gsc.tab=0), [Citation](https://academic.oup.com/nargab/article/3/1/lqaa108/6066535)), which combines GeneMark-ET and AUGUSTUS and uses genomic RNASeq data to automatically generate full gene structure annotations in novel genomes. It is used on UPPMAX, the student manual lists several adjustments that need to be made before it works.
+The student manual lists two viable options (the third is only for prokaryotic genomes). The first is BRAKER (not BRAKER2, since we have RNA-seq data), which combines GeneMark-ET and AUGUSTUS and uses genomic RNASeq data to automatically generate full gene structure annotations in novel genomes. It is used on UPPMAX, the student manual lists several adjustments that need to be made before it works.
 
-The second option is [EggNOGmapper](http://eggnog-mapper.embl.de/), which works in a web interface (There is a bug, see student manual before using).
 
-## Homology search
-Compare sequences at the gene level to homologous sequences by alignment with [blastn](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=tblastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome). It can be used to compare the assembled genome against a database. The article used relaxed blast settings (75% coverage, 80% identity, e-value cutoff at 5*10^-9). _I don't really understand what I am supposed to do with this, do I use the output?_
-After the alignment, [Exonerate](https://www.ebi.ac.uk/about/vertebrate-genomics/software/exonerate-manual) was used to identify introns and exons.
+## Functional annotation
+[EggNOGmapper](http://eggnog-mapper.embl.de/), works in a web interface (There is a bug, see student manual before using). It is a functional annotation software using the .gff file returned from the structural annotation.
+
 
 The student manual suggests BWA or STAR. BWA is good for low-divergent reads and will be extensively used in the labs but it does not handle exon-intron structure, STAR also includes splice junctions.
 
