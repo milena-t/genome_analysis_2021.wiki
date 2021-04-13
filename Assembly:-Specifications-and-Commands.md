@@ -11,3 +11,5 @@ In the command line, SOAPdenovo also has several options, the relevant ones here
 * `-K` the k-mer size (the paper used 49)
 * `-p` How many threads are used in multithreading (default 8), see the number in the assembly.sh file to see how many I actually ended up using.
 The rest of the parameters were left at their default values.
+
+## 
