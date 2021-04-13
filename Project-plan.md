@@ -20,7 +20,7 @@ The paper used SOAPdenovo as an assembler, [Manual here](https://www.animalgenom
 It uses a configuration file to tell the assembler where everything is. It has a section for global information and multiple library sections. Library information and the information of sequencing data generated from the library should be organized in the corresponding library section. Each library section starts with a tag [LIB]. Also, see the example config file in the manual. The kmer size used in the paper was 49.
 
 ### Assembly evaluation
-None of the software listed in the student manual was mentioned in the article. The suggested tool from the student manual was [QUAST](http://quast.sourceforge.net/docs/manual.html), which assesses the quality without the need for a reference genome, and accepts multiple assemblies.
+None of the software listed in the student manual was mentioned in the article. The suggested tool from the student manual was [MUMmerplot](http://mummer.sourceforge.net/manual/#mummerplot), which compares two assemblies with each other
 
 
 ## Mapping
