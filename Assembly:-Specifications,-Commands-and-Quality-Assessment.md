@@ -14,6 +14,11 @@ In the command line, SOAPdenovo also has several options, the relevant ones here
 * `-p` How many threads are used in multithreading (default 8), see the number in the assembly.sh file to see how many I actually ended up using.
 The rest of the parameters were left at their default values.
 
-_The assembly went suspiciously fast, I definitely did something wrong_
+_The assembly went too fast (3 mins), I definitely did something wrong_
 
-## assess assembly quality
+## assembly quality
+The assembly quality assessment will be performed using [QUAST](http://quast.sourceforge.net/docs/manual.html). QUAST is run using python, and has many options.
+
+
+
+
