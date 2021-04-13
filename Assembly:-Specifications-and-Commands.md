@@ -1,1 +1,13 @@
-The Assembly is performed with
+This step of the process is split into basic and extra analyses, and at the end the questions from the lab manual are answered.
+
+# Basic analyses
+
+## SOAPdenovo config file
+SOAPdenovo uses a config file to specify some parameters for the assembly. Most are left as they are in the example config file that is in the appendix of the [manual](https://www.animalgenome.org/bioinfo/resources/manuals/SOAP.html). The parameters that were changed are the ones that relate to read length `max_rd_len=100` and `rd_len_cutoff=101`, they stop the assembler from cropping the reads to a shorter length.
+
+## SOAPdenovo arguments
+In the command line, SOAPdenovo also has several options, the relevant ones here are:
+* `-o` prefix of the output. The output is a graph file
+* `-K` the k-mer size (the paper used 49)
+* `-p` How many threads are used in multithreading (default 8), see the number in the assembly.sh file to see how many I actually ended up using.
+The rest of the parameters were left at their default values.
