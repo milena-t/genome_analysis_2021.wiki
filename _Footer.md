@@ -1,0 +1,1 @@
+Here are the project plan and the exact process with all commands and specifications of the programs for the analysis
