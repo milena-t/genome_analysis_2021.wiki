@@ -7,6 +7,9 @@ SOAPdenovo uses a config file to specify some parameters for the assembly. Most 
 
 The config file is separated into a general area at the very beginning, which consists only of the `max_rd_len=100` line, and multiple library sections, each starting with the tag `[LIB]`. For each library type, many parameters can be specified individually for the respective library. I started a new library for each set of fastq files (each group of forward and reverse paired and unpaired reads).
 
+### Multiple runs
+Since it is not clear which parameters are the optimal ones for the assembly (_or if anything that I am doing makes any sense at all_)
+
 ## SOAPdenovo arguments
 In the command line, SOAPdenovo also has several options, the relevant ones here are:
 * `-o` prefix of the output. The output is a graph file
