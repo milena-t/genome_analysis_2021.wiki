@@ -17,8 +17,7 @@ The rest of the parameters were left at their default values.
 _The assembly went too fast (3 mins), I definitely did something wrong_
 
 ## assembly quality
-The assembly quality assessment will be performed using [QUAST](http://quast.sourceforge.net/docs/manual.html). QUAST is run using python, and has many options.
-
+The assembly quality assessment will be performed using [MUMmerplot](http://mummer.sourceforge.net/manual/#mummerplot). 
 
 
 
