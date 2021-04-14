@@ -3,7 +3,7 @@ This step of the process is split into basic and extra analyses, and at the end 
 # Basic analyses
 
 ##SOAPdenovo version
-On uppmax, there are two possible versions of SOAPdenovo available, 63mer and 127mer, and they accept Kmer size of max. 63 or 127 respectively. The 127mer version doubles the memory usage, even if the actual Kmer size is smaller than 63, and since the paper has specified a Kmer size of 49, the 63mer variant is chosen.
+On uppmax, there are two possible versions of SOAPdenovo available, 63mer and 127mer, and they accept Kmer size of max. 63 or 127 respectively. The 127mer version doubles the memory usage, even if the actual Kmer size is smaller than 63, and since the paper has specified a Kmer size of 49, the 63mer variant is chosen (source: SOAPdenovo [manpage](http://manpages.ubuntu.com/manpages/trusty/man1/soapdenovo-31mer.1.html)).
 
 ## SOAPdenovo config file
 SOAPdenovo uses a config file to specify some parameters for the assembly. Most are left as they are in the example config file that is in the appendix of the [manual](https://www.animalgenome.org/bioinfo/resources/manuals/SOAP.html). The parameters that were changed are the ones that relate to read length `max_rd_len=100` and `rd_len_cutoff=101`, they stop the assembler from cropping the reads to a shorter length. The information provided on the dataset from [NCBI](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=SRP111692&o=acc_s%3Aa) includes a value for the Average Spot Length (202). This is [_equivalent(?)_] to the average insert size parameter, which is 200 by default and thus close enough to leave it like this. 
