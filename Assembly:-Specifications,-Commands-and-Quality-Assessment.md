@@ -17,6 +17,9 @@ In the command line, SOAPdenovo also has several options, the relevant ones here
 * `-p` How many threads are used in multithreading (default 8), see the number in the assembly.sh file to see how many I actually ended up using.
 The rest of the parameters were left at their default values.
 
+## Output
+SOAPdenovo returns 21 files in total with different endings, of which 2 are important here. the `.contig` file contains all contig sequences of fixed length that do not incorporate information about the mate pairs, and `.scafSeq`, which contains the scaffold sequences ([manpage](http://manpages.ubuntu.com/manpages/trusty/man1/soapdenovo-31mer.1.html)).
+
 ## assembly quality
 The assembly quality assessment will be performed using [MUMmerplot](http://mummer.sourceforge.net/manual/#mummerplot). There is already a correct assembly for each scaffold available to compare this assembly to. A soft link to it will be generated:
 
