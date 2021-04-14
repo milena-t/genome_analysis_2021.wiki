@@ -22,5 +22,7 @@ The assembly quality assessment will be performed using [MUMmerplot](http://mumm
 
 `ln -s /proj/g2021012/2_Eckalbar_2016/additional_data/sel1_NW_015504190.fna.gz .`
 
-The template is now in this directory: `/home/milenatr/private/genome_analysis_data/example_scaffold/sel1_NW_015504190.fna.gz`
+The template is now in this directory: `/home/milenatr/private/genome_analysis_data/example_scaffold/sel1_NW_015504190.fna.gz`. It is going to be used as the reference sequence for mummer, with the .contig file returned by the assembly being the query file.
+
+This output is then converted to a format compatible with gnuplot by MUMmerplot.
 
