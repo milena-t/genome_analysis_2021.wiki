@@ -56,8 +56,7 @@ SOAPdenovo returns 21 files in total with different endings, of which 2 are impo
 * **Can you see any other letter apart from AGCT in the assembly?** Not in the contig file, but in the .scafSeq file, there are a lot of Ns, which are gaps in the scaffold.
 
 
-## Assembly quality
-### MUMmerplot
+## Assembly quality - MUMmerplot
 The assembly quality assessment will be performed using [MUMmerplot](http://mummer.sourceforge.net/manual/#mummerplot). There is already a correct assembly for each scaffold available to compare this assembly to. A soft link to it will be generated:
 
 `ln -s /proj/g2021012/2_Eckalbar_2016/additional_data/sel1_NW_015504190.fna.gz .`
@@ -66,10 +65,60 @@ The template is now in this directory: `/home/milenatr/private/genome_analysis_d
 
 _It did not work? Don't know why_
 
-### QUAST
+## Assembly quality - QUAST
 [QUAST](http://quast.sourceforge.net/docs/manual.html) can also be used to check the quality of an assembly, either on its own or compared to the template assembly. It is a .py file that has to be executed via python, the pyhton file is here: `/sw/bioinfo/quast/5.0.2/snowy/bin/quast.py`.
 
 The `-r` option includes a reference genome. `--min-contig` sets a lower limit to the contig length that is included in the evaluation, I used 50 here (min contig length, as previously described), the default is 500. The number of threads can be specified with `-t`, here 2 (the default is an automatic estimation related to the available CPUs). `--eukaryote` is specified since the genome is eucaryotic. The other options were left at their default values.
+
+### Results
+The results are saved in /files/assembly_quality_results/report.txt. An abbreviated version here: 
+```
+Assembly                     assembly_test
+# contigs (>= 0 bp)          8288         
+# contigs (>= 1000 bp)       0               
+Total length (>= 0 bp)       746382       
+Total length (>= 1000 bp)    0              
+# contigs                    8288         
+Largest contig               869    
+```
+This is probably pretty bad?
+```      
+Total length                 746382       
+Reference length             3990777      
+GC (%)                       41.83        
+Reference GC (%)             36.99   
+```
+I don't think the N values are good either. 
+```     
+N50                          100          
+N75                          56           
+L50                          2149         
+L75                          4685         
+# misassemblies              16           
+# misassembled contigs       11           
+Misassembled contigs length  4671         
+# local misassemblies        3            
+# scaffold gap ext. mis.     0            
+# scaffold gap loc. mis.     0            
+# unaligned mis. contigs     1            
+# unaligned contigs          7496 + 0 part
+Unaligned length             619943       
+Genome fraction (%)          2.080        
+Duplication ratio            1.549        
+# N's per 100 kbp            0.00         
+# mismatches per 100 kbp     1745.45      
+# indels per 100 kbp         143.31       
+Largest alignment            728          
+Total aligned length         112205 
+```
+
+## Questions from the student manual
+* **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the assembly?** N50 means, that you go "along" the genome up until 50% of the sequence has passed, the value is the length of the contig in that spot (or the last one before it). N90, or N75 in my case, is the same just with 90% (or 75%) of the sequence. In principle, a higher value is considered better, because it means that the genome up to this point is made up of long contigs. It does not take potential gaps between the contigs into account, which means it can not be used on its own to judge the assembly quality.
+
+* **How does your assembly compare to the reference assembly? what could have caused the differences?** I think my assembly is pretty bad (see result statistics above). Something is wrong with my parameters, which is also why it was so fast. I should definitely try a different assembler.
+
+* **Why do you think your assembly is better or worse than the public one?** I don't know what happened, but its not good
+
 
 # Extra analysis
 
