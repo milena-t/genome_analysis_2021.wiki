@@ -133,6 +133,9 @@ The options used were:
 * `-rna` since we assemble RNAseq reads
 * `--only-assembler` to skip the error correction
 * `--dataset read_library.yaml` for the yaml library with the reads
+* `-t` for the number of threads, default is 16, the student manual says 1-7 days for 6. _I used 16, the first assembly only took 3 mins, I decided I am allowed to do that_
+* `--tmp-dir $SNIC_TMP` for temporary files (that are only generated for the error correction, but in case I decide to use it)
+* `-k` comma separated list of kmer sizes, here only 49
 
-
-
+### Spades output
+Spades returns one file with contigs and one with scaffolds in fasta format, the assembly graph in two formats, and the path through the assembly graph that results in the scaffolds or contigs file.
