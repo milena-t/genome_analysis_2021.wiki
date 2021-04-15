@@ -13,7 +13,7 @@ The config file is separated into a general area at the very beginning, which co
 The metadata connected to the data can be downloaded [here](https://www.ncbi.nlm.nih.gov/Traces/study1/?acc=SRP051253&o=acc_s%3Aa) from the NCBI (download the RunInfo Table, only possible with the old Run selector), it is present here in the "files" directory, called "metadata". It could also give information about some library-specific parameters, mainly the average insert size, which is set to 200 by default, and when it is left like this, the contigs in the assembly are too short and the assembly quality is very low in general. The metadata table has an _insert size_ parameter, but it is 0 for all libraries.
 
 ### Multiple runs
-Since it is not clear which parameters are the optimal ones for the assembly (_or if anything that I am doing makes any sense at all_)
+With the default value for the average insert size, the assembly is of very low quality. This indicates that the actual library size is different, but I can't find the actual value in the metadata. So I will try a different assembler (see extra analyses at the bottom).
 
 ## SOAPdenovo arguments
 In the command line, SOAPdenovo also has several options, the relevant ones here are:
@@ -124,6 +124,15 @@ Total aligned length         112205
 
 # Extra analysis
 
-## Assembly with Spades or RepeatMasker
+## Assembly with Spades
+Since the assembly with SOAPdenovo did not go well, I will try [Spades](http://cab.spbu.ru/files/release3.14.0/manual.html), which also works with paired-end reads. The student manual mentions that Spades should be run with just one kmer size (while it uses several by default), and without the --careful option to limit memory use and computing time. The error correction part can also be skipped (even though it will increase memory use)
+
+In the command line interface, spades can only use up to nine different paired-end libraries, but in the data, there are 18. More input files can be specified with the [YAML data set file](http://cab.spbu.ru/files/release3.14.0/manual.html#yaml). 
+
+The options used were:
+* `-rna` since we assemble RNAseq reads
+* `--only-assembler` to skip the error correction
+* `--dataset read_library.yaml` for the yaml library with the reads
+
 
 
