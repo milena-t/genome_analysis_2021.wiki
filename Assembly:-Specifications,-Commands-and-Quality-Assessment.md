@@ -10,6 +10,8 @@ SOAPdenovo uses a config file to specify some parameters for the assembly. Most 
 
 The config file is separated into a general area at the very beginning, which consists only of the `max_rd_len=100` line, and multiple library sections, each starting with the tag `[LIB]`. For each library type, many parameters can be specified individually for the respective library. I started a new library for each set of fastq files (each group of forward and reverse paired and unpaired reads).
 
+The metadata connected to the data can be downloaded [here](https://www.ncbi.nlm.nih.gov/Traces/study1/?acc=SRP051253&o=acc_s%3Aa) from the NCBI (download the RunInfo Table, only possible with the old Run selector), it is present here in the "files" directory, called "metadata". It could also give information about some library-specific parameters, mainly the average insert size, which is set to 200 by default, and when it is left like this, the contigs in the assembly are too short and the assembly quality is very low in general. The metadata table has an _insert size_ parameter, but it is 0 for all libraries.
+
 ### Multiple runs
 Since it is not clear which parameters are the optimal ones for the assembly (_or if anything that I am doing makes any sense at all_)
 
