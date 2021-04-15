@@ -62,9 +62,9 @@ The assembly quality assessment will be performed using [MUMmerplot](http://mumm
 
 `ln -s /proj/g2021012/2_Eckalbar_2016/additional_data/sel1_NW_015504190.fna.gz .`
 
-The template is now in this directory: `/home/milenatr/private/genome_analysis_data/example_scaffold/sel1_NW_015504190.fna.gz`. It is going to be used as the reference sequence for mummer, with the .contig file returned by the assembly being the query file.
+The template is now in this directory: `/home/milenatr/private/genome_analysis_data/example_scaffold/sel1_NW_015504190.fna.gz`. It is going to be used as the reference sequence for mummer, with the .contig file returned by the assembly being the query file. This output is then converted to a format compatible with gnuplot by MUMmerplot.
 
-This output is then converted to a format compatible with gnuplot by MUMmerplot.
+_It did not work? Don't know why_
 
 ### QUAST
 [QUAST](http://quast.sourceforge.net/docs/manual.html) can also be used to check the quality of an assembly, either on its own or compared to the template assembly. It is a .py file that has to be executed via python, the pyhton file is here: `/sw/bioinfo/quast/5.0.2/snowy/bin/quast.py`.
@@ -73,5 +73,6 @@ The `-r` option includes a reference genome. `--min-contig` sets a lower limit t
 
 # Extra analysis
 
+## Assembly with Spades or RepeatMasker
 
 
