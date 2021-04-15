@@ -23,7 +23,40 @@ The rest of the parameters were left at their default values.
 ## Output
 SOAPdenovo returns 21 files in total with different endings, of which 2 are important here. the `.contig` file contains all contig sequences of fixed length that do not incorporate information about the mate pairs, and `.scafSeq`, which contains the scaffold sequences ([manpage](http://manpages.ubuntu.com/manpages/trusty/man1/soapdenovo-31mer.1.html)). The contig file is in fasta format, the shortest sequences are 50 bp, the longest is 869 bp.
 
-## assembly quality
+## Questions from the student manual
+* **What information can you get from the plots and reports given by the assembler?** The assembly returns a standard output with its progress (see next question), and final statistics at the end (no plots). Some of the statistics are: 
+
+```
+ Scaffold number                  140
+ In-scaffold contig number        2152
+ Total scaffold length            50746
+ Average scaffold length          362
+ Filled gap number                22
+ Longest scaffold                 1824
+ Scaffold and singleton number    1989
+ Scaffold and singleton length    279334
+ Average length                   140
+ N50                              139
+ N90                              99
+ Weak points                      0
+```
+* **What intermediate steps generate informative output about the assembly?** The program prints the filepath for each file that is imported, and gives updates for the steps in the process (for example: "99434 (49717) edge(s) and 9060 extra node(s) constructed", "Overall time spent on constructing pre-graph: 2m", "Start to pinch bubbles", and so on).
+
+* **How many contigs do you expect? How many do you obtain?** _expect? check lecture!_ From the statistics in the first question: `In-scaffold contig number: 2152`
+
+* **What is the difference between a ‘contig’ and a ‘unitig’?**
+
+* **What is the difference between a ‘contig’ and a ‘scaffold’?**
+
+* **what are k-mers? What kmer(s) should you use? What are the problems and benefits of choosing a small or big k-mer?**
+
+* **Some assemblers can include a read-correction step before doing the assembly. What is this step doing?** I don't think my assembler does this.
+
+* **How different do different assemblers perform for the same data?** _TRy a different one_
+* **Can you see any other letter apart from AGCT in the assembly?** Not in the contig file, but in the .scafSeq file, there are a lot of Ns, which are gaps in the scaffold.
+
+
+## Assembly quality
 ### MUMmerplot
 The assembly quality assessment will be performed using [MUMmerplot](http://mummer.sourceforge.net/manual/#mummerplot). There is already a correct assembly for each scaffold available to compare this assembly to. A soft link to it will be generated:
 
@@ -38,7 +71,7 @@ This output is then converted to a format compatible with gnuplot by MUMmerplot.
 
 The `-r` option includes a reference genome. `--min-contig` sets a lower limit to the contig length that is included in the evaluation, I used 50 here (min contig length, as previously described), the default is 500. The number of threads can be specified with `-t`, here 2 (the default is an automatic estimation related to the available CPUs). `--eukaryote` is specified since the genome is eucaryotic. The other options were left at their default values.
 
-
+# Extra analysis
 
 
 
