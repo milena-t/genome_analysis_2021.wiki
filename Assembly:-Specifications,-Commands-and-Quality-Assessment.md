@@ -127,10 +127,9 @@ Total aligned length         112205
 ## Assembly with Spades
 Since the assembly with SOAPdenovo did not go well, I will try [Spades](http://cab.spbu.ru/files/release3.14.0/manual.html), which also works with paired-end reads. The student manual mentions that Spades should be run with just one kmer size (while it uses several by default), and without the --careful option to limit memory use and computing time. The error correction part can also be skipped (even though it will increase memory use)
 
-In the command line interface, spades can only use up to nine different paired-end libraries, but in the data, there are 18. More input files can be specified with the [YAML data set file](http://cab.spbu.ru/files/release3.14.0/manual.html#yaml). 
+In the command line interface, spades can only use up to nine different paired-end libraries, but in the data, there are 18. More input files can be specified with the [YAML data set file](http://cab.spbu.ru/files/release3.14.0/manual.html#yaml). Since we have RNAseq data, `rnaspades` was used (specifically rnaspades, not the normal spades with the -rna option).
 
 The options used were:
-* `-rna` since we assemble RNAseq reads (it wants an option for it, like -1, -2, -s bit I cant find their meaning anywhere. so I left it out)
 * `--only-assembler` to skip the error correction
 * `--dataset read_library.yaml` for the yaml library with the reads
 * `-t` for the number of threads, default is 16, the student manual says 1-7 days for 6. _I used 16, the first assembly only took 3 mins, I decided I am allowed to do that_
