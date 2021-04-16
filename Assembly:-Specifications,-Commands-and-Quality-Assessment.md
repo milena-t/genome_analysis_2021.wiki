@@ -120,21 +120,3 @@ Total aligned length         112205
 * **How does your assembly compare to the reference assembly? what could have caused the differences?** I think my assembly is pretty bad (see result statistics above). Something is wrong with my parameters, which is also why it was so fast. I should definitely try a different assembler.
 
 * **Why do you think your assembly is better or worse than the public one?** I don't know what happened, but its not good
-
-
-# Extra analysis
-
-## Assembly with Spades
-Since the assembly with SOAPdenovo did not go well, I will try [Spades](http://cab.spbu.ru/files/release3.14.0/manual.html), which also works with paired-end reads. The student manual mentions that Spades should be run with just one kmer size (while it uses several by default), and without the --careful option to limit memory use and computing time. The error correction part can also be skipped (even though it will increase memory use)
-
-In the command line interface, spades can only use up to nine different paired-end libraries, but in the data, there are 18. More input files can be specified with the [YAML data set file](http://cab.spbu.ru/files/release3.14.0/manual.html#yaml). Since we have RNAseq data, `rnaspades` was used (specifically rnaspades, not the normal spades with the -rna option).
-
-The options used were:
-* `--only-assembler` to skip the error correction
-* `--dataset read_library.yaml` for the yaml library with the reads
-* `-t` for the number of threads, default is 16, the student manual says 1-7 days for 6. _I used 16, the first assembly only took 3 mins, I decided I am allowed to do that_
-* `--tmp-dir $SNIC_TMP` for temporary files (that are only generated for the error correction, but in case I decide to use it)
-* `-k` comma separated list of kmer sizes, here only 49
-
-### Spades output
-Spades returns one file with contigs and one with scaffolds in fasta format, the assembly graph in two formats, and the path through the assembly graph that results in the scaffolds or contigs file.
