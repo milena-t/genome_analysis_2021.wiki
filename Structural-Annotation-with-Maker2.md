@@ -1,0 +1,1 @@
+After the genome has been assembled, it can be structurally annotated, where sequence composition is used to determine gene positions. This is done here using MAKER2 ([homepage](http://www.yandell-lab.org/software/maker.html), [tutorial](https://weatherby.genetics.utah.edu/MAKER/wiki/index.php/MAKER_Tutorial_for_WGS_Assembly_and_Annotation_Winter_School_2018))
