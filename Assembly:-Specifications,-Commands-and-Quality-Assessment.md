@@ -12,9 +12,6 @@ The config file is separated into a general area at the very beginning, which co
 
 The metadata connected to the data can be downloaded [here](https://www.ncbi.nlm.nih.gov/Traces/study1/?acc=SRP051253&o=acc_s%3Aa) from the NCBI (download the RunInfo Table, only possible with the old Run selector), it is present here in the "files" directory, called "metadata". It could also give information about some library-specific parameters, mainly the average insert size, which is set to 200 by default, and when it is left like this, the contigs in the assembly are too short and the assembly quality is very low in general. The metadata table has an _insert size_ parameter, but it is 0 for all libraries.
 
-### Multiple runs
-With the default value for the average insert size, the assembly is of very low quality. This indicates that the actual library size is different, but I can't find the actual value in the metadata. So I will try a different assembler (see extra analyses at the bottom).
-
 ## SOAPdenovo arguments
 In the command line, SOAPdenovo also has several options, the relevant ones here are:
 * `-o` prefix of the output. The output is a graph file
