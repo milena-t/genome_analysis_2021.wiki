@@ -22,23 +22,26 @@ The rest of the parameters were left at their default values.
 ## Output
 SOAPdenovo returns 21 files in total with different endings, of which 2 are important here. the `.contig` file contains all contig sequences of fixed length that do not incorporate information about the mate pairs, and `.scafSeq`, which contains the scaffold sequences ([manpage](http://manpages.ubuntu.com/manpages/trusty/man1/soapdenovo-31mer.1.html)). The contig file is in fasta format, the shortest sequences are 50 bp, the longest is 869 bp.
 
-## Questions from the student manual
-* **What information can you get from the plots and reports given by the assembler?** The assembly returns a standard output with its progress (see next question), and final statistics at the end (no plots). Some of the statistics are: 
+## Multiple runs
 
+### Run 1
+The first run with `reverse_seq=0` did not go well. It took about 2 hours and the statistics returned by quast were not good: 
 ```
- Scaffold number                  140
- In-scaffold contig number        2152
- Total scaffold length            50746
- Average scaffold length          362
- Filled gap number                22
- Longest scaffold                 1824
- Scaffold and singleton number    1989
- Scaffold and singleton length    279334
- Average length                   140
- N50                              139
- N90                              99
- Weak points                      0
+Total length                 141836091       
+Reference length             3990777         
+GC (%)                       43.24           
+Reference GC (%)             36.99           
+N50                          67              
+NG50                         3899            
+N75                          52              
+NG75                         1980   
 ```
+The GC content was very different from the reference, and the N50 value is also very low.
+
+## Questions from the student manual
+* **What information can you get from the plots and reports given by the assembler?** The assembly returns a standard output with its progress (see next question), and final statistics at the end. Some of the statistics are: 
+
+
 * **What intermediate steps generate informative output about the assembly?** The program prints the filepath for each file that is imported, and gives updates for the steps in the process (for example: "99434 (49717) edge(s) and 9060 extra node(s) constructed", "Overall time spent on constructing pre-graph: 2m", "Start to pinch bubbles", and so on).
 
 * **How many contigs do you expect? How many do you obtain?** _expect? check lecture!_ From the statistics in the first question: `In-scaffold contig number: 2152`
