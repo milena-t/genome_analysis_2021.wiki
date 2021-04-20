@@ -1,6 +1,8 @@
 # Overview
 
 ## Goal
+This analysis is based on [this paper](https://www.nature.com/articles/ng.3537) by Eckalbar et al., published in nature genetics in 2016.
+
 Bats are the only mammals capable of flight and the development of their forelimbs is very different from other mammals like mice. The goal of the project is to find genes and pathways that cause the development of bat wings, Specifically genes that are differentially expressed compared to the bat hindlimb or mice.
 
 This is done by mapping RNA reads to a self-assembled genome. The RNA reads are sequenced using ILLUMINA sequencing and generate libraries with insert sizes of 5-6kb and 8-10kb.
