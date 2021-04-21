@@ -41,6 +41,9 @@ The GC content was very different from the reference, and the N50 value is also 
 ### Run 2 
 `reverse_seq=1` yielded the exact same results as the first run, there was no significant improvement.
 
+### Run 3
+`reverse_seq=1` is kept, and `asm_flags=3` is replaced with `asm_flags=1` to not do a contig and scaffold assembly, but only a contig assembly.
+
 ## Questions from the student manual
 * **What information can you get from the plots and reports given by the assembler?** The assembly returns a standard output with its progress (see next question), and final statistics at the end. Some of the statistics are: 
 
