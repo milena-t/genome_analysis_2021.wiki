@@ -38,6 +38,9 @@ NG75                         1980
 ```
 The GC content was very different from the reference, and the N50 value is also very low.
 
+### Run 2 
+`reverse_seq=1` yielded the exact same results as the first run, there was no significant improvement.
+
 ## Questions from the student manual
 * **What information can you get from the plots and reports given by the assembler?** The assembly returns a standard output with its progress (see next question), and final statistics at the end. Some of the statistics are: 
 
