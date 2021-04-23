@@ -23,6 +23,7 @@ The rest of the parameters were left at their default values.
 SOAPdenovo returns 21 files in total with different endings, of which 2 are important here. the `.contig` file contains all contig sequences of fixed length that do not incorporate information about the mate pairs, and `.scafSeq`, which contains the scaffold sequences ([manpage](http://manpages.ubuntu.com/manpages/trusty/man1/soapdenovo-31mer.1.html)). The contig file is in fasta format, the shortest sequences are 50 bp, the longest is 869 bp.
 
 ## Multiple runs
+After each run, the assembly quality was assessed using QUAST, which produced the below statistics. (For specifications see the section on QUAST below)
 
 ### Run 1
 The first run with `reverse_seq=0` did not go well. It took about 2 hours and the statistics returned by quast were not good: 
