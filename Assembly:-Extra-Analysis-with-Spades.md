@@ -6,8 +6,9 @@ In the command line interface, spades can only use up to nine different paired-e
 The options used were:
 * `--only-assembler` to skip the error correction
 * `--dataset read_library.yaml` for the yaml library with the reads
-* `-t` for the number of threads, default is 16, the student manual says 1-7 days for 6. _I used 16, the first assembly only took 3 mins, I decided I am allowed to do that_
-* `--tmp-dir $SNIC_TMP` for temporary files (that are only generated for the error correction, but in case I decide to use it)
+* `-t` for the number of threads, default is 16, the student manual says 1-7 days for 6.
+* `-m` which limits the amount of RAM (GB). Uppmax allows 15, but I am not sure whether this includes or excludes exactly 15GB, so I used 14.
+* `--tmp-dir $SNIC_TMP` for temporary files (that are only generated for the error correction, but in case the documentation is outdated here, I still decide to use it)
 * `-k` comma separated list of kmer sizes, here only 49
 
 ## Spades output
