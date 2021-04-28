@@ -14,7 +14,7 @@ The options used were:
 ## Spades output
 Spades returns one file with contigs and one with scaffolds in fasta format, the assembly graph in two formats, and the path through the assembly graph that results in the scaffolds or contigs file. The output is explained in detail in the log file, transcripts.fasta is the file containing the contigs. It still took only 3 minutes, I really don't know what I am doing wrong
 
-#Quality control with QUAST
-Just as before, the quality control is performed with quast. (all specifications are the same, just a different contig file was selected). The results are still shitty.
+# Results
+**The assembly process did not finish!** Spades quit after 2 hours because it exceeded the RAM limit (did not use the option -m yet) and I chose not to rerun for now since we are supposed save core hours. Maybe I will again at the end of the project.
 
 
