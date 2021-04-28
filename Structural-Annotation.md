@@ -5,7 +5,8 @@ After the genome has been assembled, it can be structurally annotated, where seq
 ## preparations specified in the student manual
 Braker can be run with the previously generated genome assembly (`--genome=genome.fa`), and can be supplemented with several options, like a bam file or a gff file, but none of these are available here. The student manual specifies some steps that need to be executed before the annotation can be performed. 
 
-* Augustus needs writing access to the configuration file: `chmod a+w -R /home/your_user_name/working_directory/augustus_config/species/`
+* copy the config file to the code directory: `cp /sw/bioinfo/augustus/3.4.0/snowy/augustus_config_copy /home/milenatr/private/genome_analysis_2021/code/augustus_config`
+* Augustus needs writing access to the configuration file: `chmod a+w -R /home/milenatr/private/genome_analysis_2021/code/augustus_config`
 * GeneMark key needs to be copied to the home directory: `cp -vf /sw/bioinfo/GeneMark/4.33-es/snowy/gm_key $HOME/.gm_key`
 * The following modules need to be loaded:
 ```
@@ -20,7 +21,7 @@ module load GeneMark/4.33-es_Perl5.24.1
 ```
 * Braker needs the paths to different software to run: 
 ```
---AUGUSTUS_CONFIG_PATH=/home/$USER/augustus_config
+--AUGUSTUS_CONFIG_PATH=/home/milenatr/private/genome_analysis_2021/code/augustus_config
 --AUGUSTUS_BIN_PATH=/sw/bioinfo/augustus/3.4.0/snowy/bin
 --AUGUSTUS_SCRIPTS_PATH=/sw/bioinfo/augustus/3.4.0/snowy/scripts
 --GENEMARK_PATH=/sw/bioinfo/GeneMark/4.33-es/snowy
@@ -30,5 +31,9 @@ module load GeneMark/4.33-es_Perl5.24.1
 * The student manual suggests to run it with 8 cores.
 
 ## Specifications in the BRAKER documentation
+
+* `--genome 
+* `--cores 8` As specified in the student manual, 8 cores
+
 
 
