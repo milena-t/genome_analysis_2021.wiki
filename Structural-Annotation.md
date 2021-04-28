@@ -3,7 +3,7 @@ After the genome has been assembled, it can be structurally annotated, where seq
 # Running BRAKER
 
 ## preparations specified in the student manual
-Braker can be run with RNAseq data (`--genome=genome.fa`), and can be supplemented with several options, like a bam file or a gff file, but none of these are available here. The student manual specifies some steps that need to be executed before the annotation can be performed. 
+Braker can be run with the previously generated genome assembly (`--genome=genome.fa`), and can be supplemented with several options, like a bam file or a gff file, but none of these are available here. The student manual specifies some steps that need to be executed before the annotation can be performed. 
 
 * Augustus needs writing access to the configuration file: `chmod a+w -R /home/your_user_name/working_directory/augustus_config/species/`
 * GeneMark key needs to be copied to the home directory: `cp -vf /sw/bioinfo/GeneMark/4.33-es/snowy/gm_key $HOME/.gm_key`
@@ -29,5 +29,6 @@ module load GeneMark/4.33-es_Perl5.24.1
 * If the genome is masked, the `--softmasking` flag of braker.pl should be used. (As far as I am aware it is not)
 * The student manual suggests to run it with 8 cores.
 
+## Specifications in the BRAKER documentation
 
 
