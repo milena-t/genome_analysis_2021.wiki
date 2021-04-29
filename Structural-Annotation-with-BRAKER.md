@@ -32,7 +32,7 @@ module load GeneMark/4.33-es_Perl5.24.1
 
 ## Specifications in the BRAKER documentation
 
-* `--genome 
+* `--genome genomefile.fa` Since my assembly quality was not very good, I will continue with the reference assembly for the annotation and mapping. I used the compressed version.
 * `--cores 8` As specified in the student manual, 8 cores
 
 
