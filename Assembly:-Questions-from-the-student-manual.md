@@ -3,9 +3,11 @@
 
 * **What intermediate steps generate informative output about the assembly?** The program prints the filepath for each file that is imported, and gives updates for the steps in the process (for example: "99434 (49717) edge(s) and 9060 extra node(s) constructed", "Overall time spent on constructing pre-graph: 2m", "Start to pinch bubbles", and so on).
 
-* **How many contigs do you expect? How many do you obtain?** The expected number of contigs is E = N^(-c*sigma). The following list explains all components
+* **How many contigs do you expect? How many do you obtain?** The expected number of contigs is E = Ne^(-c*sigma). The following list explains all components
 1. _N_: number of reads. One read takes up four lines in a fastq file, so the number of reads is the number of lines divided by four. Paired-end reads in two different files are only counted once. So the number of reads is: 33092692*6/4 (6 runs of that size, one read takes up 4 lines), which is 49639038 reads.
-2. _c_ is the coverage, c= NL/G, with L being the read length (101), and G being the genome size of the reference genome is 3990777 according to QUAST. c = 1256.282
+2. _c_ is the coverage, c= NL/G, with L being the read length (101), and G being the genome size of the reference genome, which is 3990777 according to QUAST. c = 1256.282
+3. _sigma_ = 1- T/L, with T being the minimum detectable overlap, and L again the read length of 101. I don't know the minimal detectible overlap, in the lecture Lisa mentions 40 as a reliable value.
+**TODO** I am confused, I think the _e_ is coverage? I don't understand it from the lecture
 
 
 * **What is the difference between a ‘contig’ and a ‘unitig’?** _I think_ a untig is when sequencing a circular genome? 
