@@ -1,4 +1,11 @@
-After the genome has been assembled, it can be structurally annotated, where sequence composition is used to determine gene positions. In the paper, MAKER2 ([homepage](http://www.yandell-lab.org/software/maker.html), [tutorial](https://weatherby.genetics.utah.edu/MAKER/wiki/index.php/MAKER_Tutorial_for_WGS_Assembly_and_Annotation_Winter_School_2018), [citation](https://pubmed.ncbi.nlm.nih.gov/22192575/)) was used. The Student manual suggests [BRAKER](https://github.com/Gaius-Augustus/BRAKER#running-braker) (not BRAKER2).
+# Software choice
+
+After the genome has been assembled, it can be structurally annotated, where sequence composition is used to determine gene positions. In the paper, MAKER2 ([homepage](http://www.yandell-lab.org/software/maker.html), [tutorial](https://weatherby.genetics.utah.edu/MAKER/wiki/index.php/MAKER_Tutorial_for_WGS_Assembly_and_Annotation_Winter_School_2018), [citation](https://pubmed.ncbi.nlm.nih.gov/22192575/)) was used. The Student manual suggests BRAKER ([tutorial from the student manual](https://github.com/Gaius-Augustus/BRAKER#running-braker), [other, easier tutorial](https://fossies.org/linux/augustus/docs/tutorial2018/index.html) the latter of which I will follow here) (not BRAKER2).
+
+# Repeat masking the genome 
+To correctly map the RNAseq data later, repeats in the genome need to be recognized and masked, this can be achieved with 
+RepeatScout and RepeatMasker (which are included in BRAKER and Augustus, _I think? TODO_)
+
 
 # Running BRAKER
 
@@ -26,14 +33,15 @@ module load GeneMark/4.33-es_Perl5.24.1
 --AUGUSTUS_SCRIPTS_PATH=/sw/bioinfo/augustus/3.4.0/snowy/scripts
 --GENEMARK_PATH=/sw/bioinfo/GeneMark/4.33-es/snowy
 ```
+The config path it actually needs is to this directory: `/sw/bioinfo/augustus/3.4.0/snowy/config`, but I don't have writing rights or copy rights there. 
 * The species needs to be updated with `--useexisting` flag once a new species file is created
 * If the genome is masked, the `--softmasking` flag of braker.pl should be used. (As far as I am aware it is not)
 * The student manual suggests to run it with 8 cores.
 
-## Specifications in the BRAKER documentation
+## Specifications in the BRAKER command
 
 * `--genome genomefile.fa` Since my assembly quality was not very good, I will continue with the reference assembly for the annotation and mapping. I used the compressed version.
 * `--cores 8` As specified in the student manual, 8 cores
-
+No time was given for the expected duration of the annotation in the student manual, I just entered 5 hours.
 
 
