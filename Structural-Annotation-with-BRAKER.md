@@ -4,7 +4,16 @@ After the genome has been assembled, it can be structurally annotated, where seq
 
 # Repeat masking the genome 
 To correctly map the RNAseq data later, repeats in the genome need to be recognized and masked, this can be achieved with 
-RepeatScout and RepeatMasker (which are included in BRAKER and Augustus, _I think? TODO_)
+RepeatScout and RepeatMasker (Versions: RepeatMasker/4.1.0 and RepeatScout/1.0.6 on Uppmax). Accoring to the [README](http://bix.ucsd.edu/repeatscout/readme.1.0.5.txt) of the current version, the process is split into four steps:
+1. `build_lmer_table` makes a table of all relevant l-mers (_why not k-mer?_) in the sequence.
+2. `RepeatScout` makes a fast file of all repetitive sequences from the previous output. `filter-stage-1.prl`, a perl script, removes low-complexity output.
+
+I get the error `ERROR3: c=90->Z` here?????
+
+3. `RepeatMasker` runs on the assembly using the filtered library generated in (2.), and `filter-stage-2.prl` filters out repeats that appear less that x (by default 10) times.
+4. `compare-out-to-gff.prl` uses the locations found in (3.), together with gff files that describe "uninteresting" regions, to remove sequences that are unlikely to be mobile elements.
+
+
 
 
 # Running BRAKER
