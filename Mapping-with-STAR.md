@@ -7,10 +7,24 @@ The RNAseq reads are already trimmed, but if they weren't the same script that t
 [here](https://physiology.med.cornell.edu/faculty/skrabanek/lab/angsd/lecture_notes/STARmanual.pdf) is a long and in-depth manual for STAR, which was very useful.
 
 ## generate an index file 
+Applied parameters:
 
 * `--runThreadN 2` Number of threads
 * `--runMode genomeGenerate` generate an index
 * `--genomeDir` The path where the genome index is saved
-* `--genomeFastaFiles` path to the fasta file fo the genome
+* `--genomeFastaFiles` path to the fasta file fo the genome (needs to be unzipped)
 * `--sjdbGTFfile` an _optional_ annotation file. this is recommended, but not 
 * `--sjdbOverhang` the optimum would be readlength-1, but that is not possible when no annotation file is used, so it is also left out
+
+## Aligning the RNAseq reads
+Applied parameters:
+
+* `--runThreadN 2` Number of threads
+* `--genomeDir` The path where the genome index is saved
+* `--readFilesIn` path to fastq files
+* `--outFileNamePrefix` prefix for the names of all output files
+* `--outSAMtype` define the output filetype, here BAM SortedByCoordinate, which gives a similar result to the samtools sort command
+* `--outSAMattributes` Standard
+
+To not exceed the RAM limit, STAR was run in a for-loop for each library
+There is an error where it says that the formatting of the input files is wrong because it needs to start with an @, but it does, I'm not sure what's wrong.
