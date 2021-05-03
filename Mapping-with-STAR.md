@@ -13,4 +13,4 @@ The RNAseq reads are already trimmed, but if they weren't the same script that t
 * `--genomeDir` The path where the genome index is saved
 * `--genomeFastaFiles` path to the fasta file fo the genome
 * `--sjdbGTFfile` an _optional_ annotation file. this is recommended, but not 
-* `--sjdbOverhang` 99 (readlength-1)
+* `--sjdbOverhang` the optimum would be readlength-1, but that is not possible when no annotation file is used, so it is also left out
