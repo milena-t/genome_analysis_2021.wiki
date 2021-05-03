@@ -26,7 +26,8 @@ None of the software listed in the student manual was mentioned in the article. 
 
 
 ## Mapping
-The paper used TopHat, but I was told before that it's old and shouldn't be used anymore. I have used HiSat before and it worked well. The student manual suggests BWA and STAR, but BWA can not handle an exon-intron structure, so only STAR remains.
+The paper used TopHat, but I was told before that it's old and shouldn't be used anymore. I have used HiSat before and it worked well, but it was not recommended for use with BREAKER. The student manual suggests BWA and STAR, but BWA can not handle an exon-intron structure, so only STAR remains. Star first has to make an index genome from the assembly. Here, I use its mode GeneMaker for that. 
+
 
 ## Structural annotation
 The automated structural annotation usually makes mistakes and requires manual correction. 
