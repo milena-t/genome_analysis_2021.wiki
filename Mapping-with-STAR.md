@@ -21,10 +21,12 @@ Applied parameters:
 
 * `--runThreadN 2` Number of threads
 * `--genomeDir` The path where the genome index is saved
-* `--readFilesIn` path to fastq files
+* `--readFilesIn` path to RNAseq fastq files, paired-end reads are entered with a space between them
+* `--readFilesCommand zcat` since the input reads are compressed and can be decompressed directly by STAR
 * `--outFileNamePrefix` prefix for the names of all output files
 * `--outSAMtype` define the output filetype, here BAM SortedByCoordinate, which gives a similar result to the samtools sort command
 * `--outSAMattributes` Standard
 
-To not exceed the RAM limit, STAR was run in a for-loop for each library
-There is an error where it says that the formatting of the input files is wrong because it needs to start with an @, but it does, I'm not sure what's wrong.
+To not exceed the RAM limit, STAR was run in a for-loop for each library. This results in a separate bam file for each library, so the output file name prefix needs to be different for each run to not overwrite the previous runs. In this case I used the library name (e.g. SRR1719013).
+
+
