@@ -4,7 +4,7 @@ The RNAseq reads are already trimmed, but if they weren't the same script that t
 
 # STAR specifications
 
-[here](https://physiology.med.cornell.edu/faculty/skrabanek/lab/angsd/lecture_notes/STARmanual.pdf) is a long and in-depth manual for STAR, which was very useful.
+[here](https://physiology.med.cornell.edu/faculty/skrabanek/lab/angsd/lecture_notes/STARmanual.pdf) is a long and in-depth manual for STAR, which was very useful in figuring out all the specifications.
 
 ## generate an index file 
 Applied parameters:
