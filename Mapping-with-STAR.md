@@ -24,6 +24,7 @@ Applied parameters:
 * `--readFilesIn` path to RNAseq fastq files, paired-end reads are entered with a space between them
 * `--readFilesCommand zcat` since the input reads are compressed and can be decompressed directly by STAR
 * `--outFileNamePrefix` prefix for the names of all output files
+* ` --outTmpDir $SNIC_TMP` use the temporary directory instead of STAR making a new one
 * `--outSAMtype` define the output filetype, here BAM SortedByCoordinate, which gives a similar result to the samtools sort command
 * `--outSAMattributes` Standard
 
