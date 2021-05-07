@@ -4,6 +4,7 @@ After the genome has been assembled, it can be structurally annotated, where seq
 
 # Repeat masking the genome 
 --The Example scaffold is already masked, but this is how it would work--
+
 To correctly map the RNAseq data later, repeats in the genome need to be recognized and masked, this can be achieved with 
 RepeatScout and RepeatMasker (Versions: RepeatMasker/4.1.0 and RepeatScout/1.0.6 on Uppmax). Accoring to the [README](http://bix.ucsd.edu/repeatscout/readme.1.0.5.txt) of the current version, the process is split into four steps:
 1. `build_lmer_table` makes a table of all relevant l-mers (_why not k-mer?_) in the sequence.
@@ -33,6 +34,14 @@ module load GenomeThreader/1.7.0
 module load samtools/1.8
 module load GeneMark/4.33-es_Perl5.24.1
 ```
+* According to the easier tutorial, braker needs two environmental variables set before it can run: `GENEMARK_PATH` and `BAMTOOLS_PATH`. The first is mentioned in the student manual and will be entered in the braker command, the second will be modified to contain the correct filepth and be applied here:
+```
+export BAMTOOLS_PATH=/sw/bioinfo/bamtools/2.5.1/snowy/bin
+```
+**This has to be rerun when a new terminal is opened!**
+
+* 
+
 * Braker needs the paths to different software to run: 
 ```
 --AUGUSTUS_CONFIG_PATH=/home/milenatr/private/genome_analysis_2021/code/augustus_config
@@ -42,7 +51,7 @@ module load GeneMark/4.33-es_Perl5.24.1
 ```
 The config path it actually needs is to this directory: `/sw/bioinfo/augustus/3.4.0/snowy/config`, but I don't have writing rights or copy rights there. 
 * The species needs to be updated with `--useexisting` flag once a new species file is created
-* If the genome is masked, the `--softmasking` flag of braker.pl should be used. (As far as I am aware it is not)
+* If the genome is masked, the `--softmasking` flag of braker.pl should be used.
 * The student manual suggests to run it with 8 cores.
 
 ## Specifications in the BRAKER command
