@@ -40,8 +40,7 @@ export BAMTOOLS_PATH=/sw/bioinfo/bamtools/2.5.1/snowy/bin
 ```
 **This has to be rerun when a new terminal is opened!**
 
-* 
-
+* The braker config file can be copied to the current directory by `source $AUGUSTUS_CONFIG_COPY` while the current augustus module (part of bioinfo-tools) is loaded
 * Braker needs the paths to different software to run: 
 ```
 --AUGUSTUS_CONFIG_PATH=/home/milenatr/private/genome_analysis_data/braker_annotation/config
