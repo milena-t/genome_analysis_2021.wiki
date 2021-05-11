@@ -1,0 +1,11 @@
+* **What types of features are detected by the software? Which ones are more reliable a priori?** BRAKER is a pipeline that trains GeneMArk, which returns a .gtf file (annotation file), what is then used to train AUGUSTUS, which again returns a .gtf file. This process is supported by including the .bam files generated from the mapping, which show where introns in protein-coding genes are. The Software looks for general markers of genome structure to find protein-coding genes in a sequence. Open reading frames can be found with no template relatively confidently, but for exons and introns, which don't have uniform genetic markers in the sequence, are best discovered by mapping.
+
+* **How many features of each kind are detected in your contigs? Do you detect the same number of features as the autors? how do they differ?** I can not answer this question so far, since BRAKER did terminate because it could not execute a script called gmes_petap.pl. The paper mentions that 24,239 genes were annotated (protein-coding genes and long noncoding RNAs)
+
+* **Why is it more difficult to do the functional annotation in eucaryotic genomes?** _TODO_ Maybe because eucaryotic organisms have very complicated genomes that include pseudo-genes, which might be detected in the funcitonal annotation, even though they are not actually functional.
+
+* **How many genes are annotated as 'Hypothetical protein'? Why is that so? How would you tackle that problem?** This means there was no already annotated gene found in the functional annotation, but the structural annotation thinks there is a protein. It could potentially be helpful to loosen the alignment criteria for the functional annotation to find annotated sequences with less sequence identity. This has to be handled with care though, since it might also result in false positive.
+
+* **How can you evaluate the quality of the obtained functional annotation?** Check if important proteins that are necessary for survival in mammals were found.
+
+* **How comparable are the results obtained from two different structural annotation softwares?** I did not use different softwares
