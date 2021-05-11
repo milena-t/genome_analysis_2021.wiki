@@ -44,12 +44,11 @@ export BAMTOOLS_PATH=/sw/bioinfo/bamtools/2.5.1/snowy/bin
 
 * Braker needs the paths to different software to run: 
 ```
---AUGUSTUS_CONFIG_PATH=/home/milenatr/private/genome_analysis_2021/code/augustus_config
+--AUGUSTUS_CONFIG_PATH=/home/milenatr/private/genome_analysis_data/braker_annotation/config
 --AUGUSTUS_BIN_PATH=/sw/bioinfo/augustus/3.4.0/snowy/bin
 --AUGUSTUS_SCRIPTS_PATH=/sw/bioinfo/augustus/3.4.0/snowy/scripts
 --GENEMARK_PATH=/sw/bioinfo/GeneMark/4.33-es/snowy
 ```
-The config path it actually needs is to this directory: `/sw/bioinfo/augustus/3.4.0/snowy/config`, but I don't have writing rights or copy rights there. 
 * The species needs to be updated with `--useexisting` flag once a new species file is created
 * If the genome is masked, the `--softmasking` flag of braker.pl should be used.
 * The student manual suggests to run it with 8 cores.
@@ -57,7 +56,10 @@ The config path it actually needs is to this directory: `/sw/bioinfo/augustus/3.
 ## Specifications in the BRAKER command
 
 * `--genome genomefile.fa` Since my assembly quality was not very good, I will continue with the reference assembly for the annotation and mapping. I used the compressed version.
-* `--cores 8` As specified in the student manual, 8 cores
-No time was given for the expected duration of the annotation in the student manual, I just entered 5 hours.
+* `--cores 2` for a maximum of 2 cores used during the runtime
+* `--softmasking` since the genome was already softmasked
+* `--bam=[...]` a list of all the bam files generated during mapping. For the exact list check bam_files_list.csv in the code directory
+* `--species=m.nataliensis` for the relevant bat species Miniopterus nataliensis
+
 
 
