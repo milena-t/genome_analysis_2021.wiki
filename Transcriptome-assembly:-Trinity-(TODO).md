@@ -1,1 +1,0 @@
-One of the extra analyses consists of performing a transcriptome analysis with [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Running-Trinity).
