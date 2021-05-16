@@ -3,3 +3,10 @@
 # Generate the protein fasta file from GFF
 
 A protein fasta file can be generated from the structural annotation (gff file) and the reference genome (or the assembly) using the [gffread](http://ccb.jhu.edu/software/stringtie/gff.shtml#gffread_ex) function, which is part of cufflinks (version 2.2.1).
+
+The program returns a long output file with many warnings for the fasta records that it can't find, but it still runs fine and returns a complete genome fasta. I tried a short manual search for the apparently nonexistent records to verify that they are truly not in any of the example scaffolds (and it's not just a problem with the program), and they are not. 
+
+# Run EggNOGmapper
+
+I copied the fasta file to my private computer with `rsync`, and then loaded it into the EggNOGmapper web server. I used the "Auto adjust perquery (RECOMMENDED)" setting for Taxonomic shape, and "Transfer annotations from one-to-one orthology only" for Orthology restrictions, and specified no advanced options.
+
